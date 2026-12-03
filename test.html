@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>Pinball test</title>
+    <!-- A test space: the example space, but with the snippet and its bundles loaded from wherever this page is served
+         (a local server, say), so changes can be tried before they're published. -->
+    <!-- Analytics & Privacy Consent -->
+    <script src="https://firer.at/scripts/consent.js" defer></script>
+    <script type="text/plain" data-src="https://www.googletagmanager.com/gtag/js?id=G-HSMS8JERQ2"
+    data-category="analytics" data-service="Google Analytics" ></script>
+    <script type="text/plain" data-category="analytics" data-service="Google Analytics" >
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date()); gtag('config', 'G-HSMS8JERQ2'); </script>
+    <!-- Analytics & Privacy Consent END -->
+</head>
+<body>
+    <a-scene></a-scene>
+    <script>
+        // A big sphere round the space with a sky picture on its inside.
+        async function createSky() {
+            const sky = await new BS.GameObject({ name: "BanterSky" }).Async();
+            await sky.AddComponent(new BS.BanterSphere({ radius: 300 }));
+            await sky.AddComponent(new BS.BanterInvertedMesh()); // Faces inwards, so it shows from inside
+            await sky.AddComponent(new BS.BanterMaterial({
+                shaderName: "Unlit/Diffuse",
+                texture: "https://drop.firer.at/Assets/skybox-4k-zc.jpg",
+                color: new BS.Vector4(1, 1, 1, 1),
+                side: BS.MaterialSide.Front
+            }));
+            await sky.AddComponent(new BS.Transform());
+        }
+
+        // A big floor to walk about on.
+        async function createFloor() {
+            createSky();
+            const floor = await new BS.GameObject("BanterFloor").Async();
+            const width = 60; const height = 0.1; const depth = 60;
+
+            const geoArgs = [BS.GeometryType.BoxGeometry, null, width, height, depth, 1, 1, 1, 0.5, 24, 0, 6.28, 0, 6.28, 8, false, 0.5, 0.5, 0, 1, 24, 8, 0.4, 16, 6.28, 2, 3, 5, 5, 0, ""];
+            await floor.AddComponent(new BS.BanterGeometry(...geoArgs));
+
+            const texUrl = "https://cdn.aframe.io/a-painter/images/floor.jpg";
+            await floor.AddComponent(new BS.BanterMaterial("Unlit/Texture", texUrl, new BS.Vector4(1, 1, 1, 1), BS.MaterialSide.Front, true));
+            await floor.AddComponent(new BS.BoxCollider(false, new BS.Vector3(0, 0, 0), new BS.Vector3(width, height, depth)));
+
+            let transform = floor.GetComponent(BS.ComponentType.Transform);
+            if (!transform) transform = await floor.AddComponent(new BS.Transform());
+            transform.localPosition = new BS.Vector3(0, -0.05, 0); // Flush with 0
+        }
+
+        window.addEventListener("bs-loaded", async () => {
+            createFloor();
+        });
+    </script>
+    <!-- snippet section -->
+    <bs-snippet name="pinball" title="Pinball"
+      description="A playable pinball machine with real ball physics, sounds and lights."
+      script="snippet.js"
+      position="0 0 0"
+      rotation="0 0 0"
+      bundle-base="">
+      <bs-gizmo type="position" attribute="position"/>
+    </bs-snippet>
+    <!-- end snippet section -->
+</body>
+</html>

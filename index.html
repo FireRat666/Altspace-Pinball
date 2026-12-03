@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- WEB PAGE HEAD START -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#00ff44">
+    <title>Pinball for AltspaceVR | FireR.at</title>
+    <meta name="description" content="A playable pinball machine for AltspaceVR (altvr.app) worlds: real ball physics, flippers, plunger, bumpers, sounds and lights. In VR and on PC. Drop-in snippet.">
+    <meta name="keywords" content="AltspaceVR pinball, VR pinball, VR game, altvr.app snippet, Creator SDK snippet, FireRat">
+    <meta name="author" content="FireRat">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FireR.at">
+    <meta property="og:title" content="Pinball for AltspaceVR | FireR.at">
+    <meta property="og:description" content="A playable pinball machine with real ball physics, sounds and lights. In VR and on PC.">
+    <meta property="og:url" content="https://pinball.firer.at/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Pinball for AltspaceVR | FireR.at">
+    <meta name="twitter:description" content="A playable pinball machine with real ball physics, sounds and lights.">
+    <link rel="canonical" href="https://pinball.firer.at/">
+    <link rel="icon" href="https://firer.at/files/favicon.ico" type="image/x-icon">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Pinball for AltspaceVR",
+          "url": "https://pinball.firer.at/",
+          "description": "A playable pinball machine for AltspaceVR (altvr.app) worlds. In VR and on PC.",
+          "applicationCategory": "Game",
+          "operatingSystem": "AltspaceVR",
+          "author": {
+            "@type": "Person",
+            "name": "FireRat",
+            "url": "https://firer.at/"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "FireR.at", "item": "https://firer.at/" },
+            { "@type": "ListItem", "position": 2, "name": "Altspace & Banter Games", "item": "https://firer.at/games.html" },
+            { "@type": "ListItem", "position": 3, "name": "Pinball", "item": "https://pinball.firer.at/" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <script>
+      // In Altspace this page is the space itself, so the web page part is hidden.
+      (function () {
+        var hide = function () { document.documentElement.classList.add('in-space'); };
+        if (window.isBanter || window.BS) hide();
+        window.addEventListener('bs-loaded', hide);
+      })();
+    </script>
+    <link rel="stylesheet" href="https://firer.at/pages/nstyle.css">
+    <script src="https://firer.at/scripts/RandomBG.js"></script>
+    <style>
+      .in-space .fire-page, .in-space body::before, .in-space body::after { display: none !important; }
+      .fire-page #guide ul, .fire-page .info-block ul, .fire-page .info-block ol { color: var(--text-secondary); margin: 0 0 1.25rem 1.4rem; }
+      .fire-page li { margin-bottom: 0.4rem; }
+      .fire-page .info-block { margin-bottom: 3rem; }
+      .fire-page footer { text-align: center; }
+      .fire-page .table-wrap { overflow-x: auto; margin-bottom: 1.25rem; }
+      .fire-page table { border-collapse: collapse; width: 100%; color: var(--text-secondary); }
+      .fire-page th, .fire-page td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); vertical-align: top; }
+      .fire-page th { color: var(--text-primary, #fff); }
+      .fire-page td code { white-space: nowrap; }
+    </style>
+    <!-- WEB PAGE HEAD END -->
+    <!-- Analytics & Privacy Consent -->
+    <script src="https://firer.at/scripts/consent.js" defer></script>
+    <script type="text/plain" data-src="https://www.googletagmanager.com/gtag/js?id=G-HSMS8JERQ2"
+    data-category="analytics" data-service="Google Analytics" ></script>
+    <script type="text/plain" data-category="analytics" data-service="Google Analytics" >
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date()); gtag('config', 'G-HSMS8JERQ2'); </script>
+    <!-- Analytics & Privacy Consent END -->
+</head>
+
+<body>
+<!-- WEB PAGE START: shown in a normal browser, hidden in Altspace -->
+<div class="fire-page">
+  <div class="ambient-glow-2"></div>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Altspace game</span>
+      <h1><span class="text-gradient">Pinball</span></h1>
+      <p>A playable <strong>pinball machine</strong> for <strong>SideQuest / AltspaceVR</strong> worlds: real ball physics, flippers, a plunger you pull back, pop bumpers, slingshots and drop targets, with <strong>sounds</strong> and <strong>lights</strong>. In <strong>VR</strong> and on <strong>PC</strong>.</p>
+      <p>Open <a href="https://pinball.firer.at">pinball.firer.at</a> as a space in Altspace to try it.</p>
+    </header>
+
+    <nav>
+      <a href="https://firer.at/games.html" class="buttonG buttonss buttonActive">&larr; All games</a>
+      <a href="https://firer.at/" class="buttonss buttonMain">FireR.at</a>
+      <a href="https://ko-fi.com/FireRat666" class="buttonGY buttonss" target="_blank">Ko-fi</a>
+    </nav>
+
+    <main>
+      <section class="info-block">
+        <h2>How to play</h2>
+        <ul>
+          <li><strong>In VR:</strong> grab the sides of the cabinet and pull the triggers for the flippers. Grab the plunger, pull it back and let go to launch the ball.</li>
+          <li><strong>On PC:</strong> stand on the glowing square on the floor in front of the machine. <kbd>Left Shift</kbd> and <kbd>Right Shift</kbd> work the flippers. Hold <kbd>Enter</kbd> and let go to launch: the longer you hold it, the harder the launch.</li>
+          <li>The keys only work while you stand on the square, so they don't get in the way anywhere else in the world.</li>
+          <li>You get 3 balls. A ball that gets past the flippers is lost; after the last one, launch again to start a new game.</li>
+          <li>Everyone plays their own game: the ball isn't synced, so two people can't play the same game.</li>
+        </ul>
+      </section>
+
+      <section id="guide">
+        <h2>1. Pick how you build your world</h2>
+        <p>Pinball is an Altspace <strong>snippet</strong>: a ready-made piece you drop into your world. Its name (the "slug") is always:</p>
+        <p><button type="button" class="copy-chip" data-copy="pinball">pinball <span class="copy-label">Copy</span></button></p>
+        <p>Type it exactly like that (<strong>all lowercase</strong>). Pick the way you build your world and follow that section below.</p>
+
+        <div class="choice-grid">
+          <div class="choice-card">
+            <div class="tech-badges"><span class="badge vr">Recommended</span></div>
+            <h3>I build my world in Unity</h3>
+            <p>You use the Altspace <strong>Creator SDK</strong> in Unity. You get the settings in the Inspector, and you can move the machine with the gizmo.</p>
+            <a href="#unity" class="buttonss btn-gradient">Go to the Unity steps</a>
+          </div>
+          <div class="choice-card">
+            <div class="tech-badges"><span class="badge json">No Unity needed</span></div>
+            <h3>I edit my world on the website</h3>
+            <p>You edit your world on <strong>altvr.app</strong> in your browser. You copy the snippet from the Snippets section (or below) and paste it into your world's HTML.</p>
+            <a href="#website" class="buttonss buttonG">Go to the website steps</a>
+          </div>
+        </div>
+
+        <div id="unity" class="guide-sub">
+          <h2>2a. Add it in Unity</h2>
+          <p>You need a Unity project with the Altspace <strong>Creator SDK</strong> already set up, and your world's scene open.</p>
+          <ol class="steps">
+            <li><strong>Make an empty object.</strong> In the top menu choose <span class="menu">GameObject &rsaquo; Create Empty</span>. Rename it to <code>Pinball</code> so you can find it later (the object's name doesn't matter, only the slug does).</li>
+            <li><strong>Add the Snippet component.</strong> Click <span class="menu">Add Component</span>, type <code>Snippet</code> in the search box, and pick <span class="menu">BS &rsaquo; Snippet</span>.</li>
+            <li><strong>Type the slug and press Enter.</strong> In the Snippet's <strong>Slug</strong> box type <button type="button" class="copy-chip" data-copy="pinball">pinball <span class="copy-label">Copy</span></button> and press <kbd>Enter</kbd> (the box only takes it after Enter or clicking somewhere else).
+              <span class="sub">It downloads the snippet and adds it to your world's <code>Assets/WebRoot/index.html</code> for you. After a moment the Inspector shows the title <strong>Pinball</strong> and its settings. If nothing happens, click <strong>Refresh from server</strong>.</span></li>
+            <li><strong>Put the machine where you want it.</strong> Set <code>position</code> to the spot on the floor (or drag the gizmo), and <code>rotation</code> to turn it, for example <code>0 180 0</code>. Players stand on the machine's <strong>+Z</strong> side, so leave about 1.5 m of floor there.</li>
+            <li><strong>Save the scene.</strong> Press <kbd>Ctrl</kbd> + <kbd>S</kbd> (Windows / Linux) or <kbd>Cmd</kbd> + <kbd>S</kbd> (Mac).
+              <span class="sub">Do this every time you add or remove a snippet. Closing Unity without saving is the main way extra copies of the snippet end up in <code>index.html</code>.</span></li>
+            <li><strong>Upload your world</strong> the same way you always do, then join it in Altspace.</li>
+          </ol>
+        </div>
+
+        <div id="website" class="guide-sub">
+          <h2>2b. Add it on the website</h2>
+          <ol class="steps">
+            <li><strong>Open your world for editing</strong> on <a href="https://altvr.app" target="_blank" rel="noopener">altvr.app</a> and go to the <strong>Snippets</strong> section.</li>
+            <li><strong>Find Pinball.</strong> Set the list to show <strong>All</strong> snippets, then search for <code>Pinball</code> (or scroll to it) and open it.</li>
+            <li><strong>Copy it.</strong> Click <strong>Copy &amp; open index.html</strong>. This copies the snippet's code and opens your world's HTML (or copy the full snippet code below).</li>
+            <li><strong>Paste it in the right place.</strong> If your HTML has these two lines, paste <em>between</em> them:
+<pre><code>&lt;!-- snippet section --&gt;
+   paste here
+&lt;!-- end snippet section --&gt;</code></pre>
+              <span class="sub">If it doesn't have them, paste it just before <code>&lt;/body&gt;</code>.</span></li>
+            <li><strong>Change the settings</strong> by editing the values in quotes in the pasted code, for example <code>position="4 0 -2"</code>.</li>
+            <li><strong>Save</strong>, then join your world.</li>
+          </ol>
+          <div class="callout warn">
+            <p><strong>Keep the code tidy.</strong> Every value needs quotes around it (<code>position="4 0 -2"</code>, not <code>position=4 0 -2</code>), and a <code>&amp;</code> in any link must be written as <code>&amp;amp;</code>. Unity reads this part strictly, and one mistake can break the whole snippet section.</p>
+          </div>
+
+          <h3>The full snippet code</h3>
+          <p>This is everything the snippet adds, with every setting at its default. Click the code to copy it.</p>
+          <div class="code-header">Full snippet code</div>
+          <pre><code>&lt;!-- snippet section --&gt;
+&lt;bs-snippet name="pinball" title="Pinball"
+  description="A playable pinball machine with real ball physics, sounds and lights. VR: grab the cabinet sides and pull the triggers. PC: stand on the square in front, Shift keys flip, hold and release Enter to launch."
+  script="https://pinball.firer.at/snippet.js"
+  position="0 0 0"
+  rotation="0 0 0"
+  bundle-base=""&gt;
+  &lt;bs-gizmo type="position" attribute="position"/&gt;
+&lt;/bs-snippet&gt;
+&lt;!-- end snippet section --&gt;</code></pre>
+        </div>
+      </section>
+
+      <section id="settings" class="info-block">
+        <h2>Settings</h2>
+        <p>All optional. An empty or missing setting uses the default.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>position</code></td><td><code>0 0 0</code></td><td>Where the machine stands: <code>x y z</code> in world units (metres), the floor under the middle of the cabinet.</td></tr>
+              <tr><td><code>rotation</code></td><td><code>0 0 0</code></td><td>How it's turned: <code>x y z</code> in degrees, usually just the middle one (<code>0 90 0</code>). Players stand on its +Z side.</td></tr>
+              <tr><td><code>bundle-base</code></td><td>(empty)</td><td>A different folder to load the machine from. Leave it empty.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="info-block">
+        <h2>Good to know</h2>
+        <ul>
+          <li>You can add more than one machine: add the snippet again with a different <code>position</code>. On PC each machine only listens while you stand on its own square.</li>
+          <li>The square in front of the machine is 0.9 m across, so leave about 1.5 m of clear floor on the machine's +Z side.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>A pinball machine for your world. Open <a href="https://pinball.firer.at">pinball.firer.at</a> as a space in Altspace to try it.</p>
+      <p>&copy; <span class="fire-year"></span> <a href="https://firer.at/">FireR.at</a></p>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.fire-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+    document.querySelectorAll('.fire-page [data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const label = btn.querySelector('.copy-label');
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          if (label) { const old = label.textContent; label.textContent = 'Copied'; setTimeout(() => { label.textContent = old; }, 1500); }
+        } catch (e) {
+          if (label) { const old = label.textContent; label.textContent = 'Select it'; setTimeout(() => { label.textContent = old; }, 1500); }
+        }
+      });
+    });
+    document.querySelectorAll('.fire-page pre').forEach(pre => {
+      pre.addEventListener('click', async () => {
+        const header = pre.previousElementSibling;
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          if (header && header.classList.contains('code-header')) { const t = header.textContent; header.textContent = 'Copied!'; setTimeout(() => { header.textContent = t; }, 2000); }
+        } catch (e) { console.error('Copy failed', e); }
+      });
+    });
+  </script>
+</div>
+<!-- WEB PAGE END -->
+    <a-scene></a-scene>
+    <script>
+        // A big sphere round the space with a sky picture on its inside.
+        async function createSky() {
+            const sky = await new BS.GameObject({ name: "BanterSky" }).Async();
+            await sky.AddComponent(new BS.BanterSphere({ radius: 300 }));
+            await sky.AddComponent(new BS.BanterInvertedMesh()); // Faces inwards, so it shows from inside
+            await sky.AddComponent(new BS.BanterMaterial({
+                shaderName: "Unlit/Diffuse",
+                texture: "https://drop.firer.at/Assets/skybox-4k-zc.jpg",
+                color: new BS.Vector4(1, 1, 1, 1),
+                side: BS.MaterialSide.Front
+            }));
+            await sky.AddComponent(new BS.Transform());
+        }
+
+        // A big floor to walk about on.
+        async function createFloor() {
+            createSky();
+            const floor = await new BS.GameObject("BanterFloor").Async();
+            const width = 60; const height = 0.1; const depth = 60;
+
+            const geoArgs = [BS.GeometryType.BoxGeometry, null, width, height, depth, 1, 1, 1, 0.5, 24, 0, 6.28, 0, 6.28, 8, false, 0.5, 0.5, 0, 1, 24, 8, 0.4, 16, 6.28, 2, 3, 5, 5, 0, ""];
+            await floor.AddComponent(new BS.BanterGeometry(...geoArgs));
+
+            const texUrl = "https://cdn.aframe.io/a-painter/images/floor.jpg";
+            await floor.AddComponent(new BS.BanterMaterial("Unlit/Texture", texUrl, new BS.Vector4(1, 1, 1, 1), BS.MaterialSide.Front, true));
+            await floor.AddComponent(new BS.BoxCollider(false, new BS.Vector3(0, 0, 0), new BS.Vector3(width, height, depth)));
+
+            let transform = floor.GetComponent(BS.ComponentType.Transform);
+            if (!transform) transform = await floor.AddComponent(new BS.Transform());
+            transform.localPosition = new BS.Vector3(0, -0.05, 0); // Flush with 0
+        }
+
+        window.addEventListener("bs-loaded", async () => {
+            createFloor();
+        });
+    </script>
+    <!-- snippet section -->
+    <bs-snippet name="pinball" title="Pinball"
+      description="A playable pinball machine with real ball physics, sounds and lights. VR: grab the cabinet sides and pull the triggers. PC: stand on the square in front, Shift keys flip, hold and release Enter to launch."
+      script="snippet.js"
+      position="0 0 0"
+      rotation="0 0 0"
+      bundle-base="">
+      <bs-gizmo type="position" attribute="position"/>
+    </bs-snippet>
+    <!-- end snippet section -->
+</body>
+
+</html>
