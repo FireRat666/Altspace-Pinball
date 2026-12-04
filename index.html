@@ -7,18 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#00ff44">
-    <title>Pinball for AltspaceVR | FireR.at</title>
+    <title>Altspace Cadet Pinball for AltspaceVR | FireR.at</title>
     <meta name="description" content="A playable pinball machine for AltspaceVR (altvr.app) worlds: real ball physics, flippers, plunger, bumpers, sounds and lights. In VR and on PC. Drop-in snippet.">
     <meta name="keywords" content="AltspaceVR pinball, VR pinball, VR game, altvr.app snippet, Creator SDK snippet, FireRat">
     <meta name="author" content="FireRat">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FireR.at">
-    <meta property="og:title" content="Pinball for AltspaceVR | FireR.at">
+    <meta property="og:title" content="Altspace Cadet Pinball for AltspaceVR | FireR.at">
     <meta property="og:description" content="A playable pinball machine with real ball physics, sounds and lights. In VR and on PC.">
     <meta property="og:url" content="https://pinball.firer.at/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Pinball for AltspaceVR | FireR.at">
+    <meta name="twitter:title" content="Altspace Cadet Pinball for AltspaceVR | FireR.at">
     <meta name="twitter:description" content="A playable pinball machine with real ball physics, sounds and lights.">
     <link rel="canonical" href="https://pinball.firer.at/">
     <link rel="icon" href="https://firer.at/files/favicon.ico" type="image/x-icon">
@@ -28,7 +28,7 @@
       "@graph": [
         {
           "@type": "SoftwareApplication",
-          "name": "Pinball for AltspaceVR",
+          "name": "Altspace Cadet Pinball for AltspaceVR",
           "url": "https://pinball.firer.at/",
           "description": "A playable pinball machine for AltspaceVR (altvr.app) worlds. In VR and on PC.",
           "applicationCategory": "Game",
@@ -49,7 +49,7 @@
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "FireR.at", "item": "https://firer.at/" },
             { "@type": "ListItem", "position": 2, "name": "Altspace & Banter Games", "item": "https://firer.at/games.html" },
-            { "@type": "ListItem", "position": 3, "name": "Pinball", "item": "https://pinball.firer.at/" }
+            { "@type": "ListItem", "position": 3, "name": "Altspace Cadet Pinball", "item": "https://pinball.firer.at/" }
           ]
         }
       ]
@@ -95,7 +95,7 @@
   <div class="container">
     <header>
       <span class="eyebrow">Altspace game</span>
-      <h1><span class="text-gradient">Pinball</span></h1>
+      <h1><span class="text-gradient">Altspace Cadet Pinball</span></h1>
       <p>A playable <strong>pinball machine</strong> for <strong>SideQuest / AltspaceVR</strong> worlds: real ball physics, flippers, a plunger you pull back, pop bumpers, slingshots and drop targets, with <strong>sounds</strong> and <strong>lights</strong>. In <strong>VR</strong> and on <strong>PC</strong>.</p>
       <p>Open <a href="https://pinball.firer.at">pinball.firer.at</a> as a space in Altspace to try it.</p>
     </header>
@@ -110,17 +110,18 @@
       <section class="info-block">
         <h2>How to play</h2>
         <ul>
-          <li><strong>In VR:</strong> grab the sides of the cabinet and pull the triggers for the flippers. Grab the plunger, pull it back and let go to launch the ball.</li>
+          <li><strong>In VR:</strong> hold either side of the cabinet with one or both hands; the left trigger works the left flipper and the right trigger the right one. Hold the plunger knob and pull its trigger to draw it back, let go of the trigger to launch.</li>
           <li><strong>On PC:</strong> stand on the glowing square on the floor in front of the machine. <kbd>Left Shift</kbd> and <kbd>Right Shift</kbd> work the flippers. Hold <kbd>Enter</kbd> and let go to launch: the longer you hold it, the harder the launch.</li>
           <li>The keys only work while you stand on the square, so they don't get in the way anywhere else in the world.</li>
           <li>You get 3 balls. A ball that gets past the flippers is lost; after the last one, launch again to start a new game.</li>
-          <li>Everyone plays their own game: the ball isn't synced, so two people can't play the same game.</li>
+          <li>One person plays at a time and everyone else watches: the ball, flippers and score are synced. The machine is free again at game over, or when its player leaves.</li>
+          <li>Each player's best score goes on the <strong>Top Scores</strong> board beside the machine. Scores are only kept for 24 hours.</li>
         </ul>
       </section>
 
       <section id="guide">
         <h2>1. Pick how you build your world</h2>
-        <p>Pinball is an Altspace <strong>snippet</strong>: a ready-made piece you drop into your world. Its name (the "slug") is always:</p>
+        <p>Altspace Cadet Pinball is an Altspace <strong>snippet</strong>: a ready-made piece you drop into your world. Its name (the "slug") is always:</p>
         <p><button type="button" class="copy-chip" data-copy="pinball">pinball <span class="copy-label">Copy</span></button></p>
         <p>Type it exactly like that (<strong>all lowercase</strong>). Pick the way you build your world and follow that section below.</p>
 
@@ -146,7 +147,7 @@
             <li><strong>Make an empty object.</strong> In the top menu choose <span class="menu">GameObject &rsaquo; Create Empty</span>. Rename it to <code>Pinball</code> so you can find it later (the object's name doesn't matter, only the slug does).</li>
             <li><strong>Add the Snippet component.</strong> Click <span class="menu">Add Component</span>, type <code>Snippet</code> in the search box, and pick <span class="menu">BS &rsaquo; Snippet</span>.</li>
             <li><strong>Type the slug and press Enter.</strong> In the Snippet's <strong>Slug</strong> box type <button type="button" class="copy-chip" data-copy="pinball">pinball <span class="copy-label">Copy</span></button> and press <kbd>Enter</kbd> (the box only takes it after Enter or clicking somewhere else).
-              <span class="sub">It downloads the snippet and adds it to your world's <code>Assets/WebRoot/index.html</code> for you. After a moment the Inspector shows the title <strong>Pinball</strong> and its settings. If nothing happens, click <strong>Refresh from server</strong>.</span></li>
+              <span class="sub">It downloads the snippet and adds it to your world's <code>Assets/WebRoot/index.html</code> for you. After a moment the Inspector shows the title <strong>Altspace Cadet Pinball</strong> and its settings. If nothing happens, click <strong>Refresh from server</strong>.</span></li>
             <li><strong>Put the machine where you want it.</strong> Set <code>position</code> to the spot on the floor (or drag the gizmo), and <code>rotation</code> to turn it, for example <code>0 180 0</code>. Players stand on the machine's <strong>+Z</strong> side, so leave about 1.5 m of floor there.</li>
             <li><strong>Save the scene.</strong> Press <kbd>Ctrl</kbd> + <kbd>S</kbd> (Windows / Linux) or <kbd>Cmd</kbd> + <kbd>S</kbd> (Mac).
               <span class="sub">Do this every time you add or remove a snippet. Closing Unity without saving is the main way extra copies of the snippet end up in <code>index.html</code>.</span></li>
@@ -176,8 +177,8 @@
           <p>This is everything the snippet adds, with every setting at its default. Click the code to copy it.</p>
           <div class="code-header">Full snippet code</div>
           <pre><code>&lt;!-- snippet section --&gt;
-&lt;bs-snippet name="pinball" title="Pinball"
-  description="A playable pinball machine with real ball physics, sounds and lights. VR: grab the cabinet sides and pull the triggers. PC: stand on the square in front, Shift keys flip, hold and release Enter to launch."
+&lt;bs-snippet name="pinball" title="Altspace Cadet Pinball"
+  description="A playable pinball machine with real ball physics, sounds and lights. VR: hold the cabinet and pull the triggers. PC: stand on the square in front, Shift keys flip, hold and release Enter to launch."
   script="https://pinball.firer.at/snippet.js"
   position="0 0 0"
   rotation="0 0 0"
@@ -197,6 +198,9 @@
             <tbody>
               <tr><td><code>position</code></td><td><code>0 0 0</code></td><td>Where the machine stands: <code>x y z</code> in world units (metres), the floor under the middle of the cabinet.</td></tr>
               <tr><td><code>rotation</code></td><td><code>0 0 0</code></td><td>How it's turned: <code>x y z</code> in degrees, usually just the middle one (<code>0 90 0</code>). Players stand on its +Z side.</td></tr>
+              <tr><td><code>leaderboard</code></td><td>(shown)</td><td><code>off</code> hides the Top Scores board.</td></tr>
+              <tr><td><code>playfield-light</code></td><td>(on)</td><td><code>off</code> turns off the lamp over the playfield, the machine's only real-time light. Its flashes never use real-time lights.</td></tr>
+              <tr><td><code>playfield-glow</code></td><td>(off)</td><td><code>on</code> makes the playfield artwork glow softly, without a light, so it reads in a dark world.</td></tr>
               <tr><td><code>bundle-base</code></td><td>(empty)</td><td>A different folder to load the machine from. Leave it empty.</td></tr>
             </tbody>
           </table>
@@ -281,11 +285,11 @@
         });
     </script>
     <!-- snippet section -->
-    <bs-snippet name="pinball" title="Pinball"
-      description="A playable pinball machine with real ball physics, sounds and lights. VR: grab the cabinet sides and pull the triggers. PC: stand on the square in front, Shift keys flip, hold and release Enter to launch."
+    <bs-snippet name="pinball" title="Altspace Cadet Pinball"
+      description="A playable pinball machine with real ball physics, sounds and lights. VR: hold the cabinet and pull the triggers. PC: stand on the square in front, Shift keys flip, hold and release Enter to launch."
       script="snippet.js"
-      position="0 0 0"
-      rotation="0 0 0"
+      position="0 0 2"
+      rotation="0 180 0"
       bundle-base="">
       <bs-gizmo type="position" attribute="position"/>
     </bs-snippet>

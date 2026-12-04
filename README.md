@@ -1,18 +1,28 @@
-# Pinball
+# Altspace Cadet Pinball
 
 A playable pinball machine for SideQuest / AltspaceVR worlds: real ball physics, flippers, a plunger, pop bumpers,
 slingshots and drop targets, with sounds and lights. In VR and on PC.
 
-- **VR:** grab the sides of the cabinet and pull the triggers for the flippers; pull the plunger back and let go.
+- **VR:** hold either side of the cabinet with one or both hands: left trigger = left flipper, right trigger = right
+  flipper. Hold the plunger knob and its trigger to pull it back; let go of the trigger to launch.
 - **PC:** stand on the glowing square in front of the machine. Left / Right Shift work the flippers; hold Enter and let
   go to launch (the longer you hold, the harder). The keys only work on the square.
-- Everyone plays their own game (the ball isn't synced).
+- Drop targets stay down until their whole bank is down: the left bank (2) pays 1000, the right bank (3) pays 1500,
+  then the targets pop back up. Clear both banks to earn an **extra ball**.
+- The slot behind the right drop targets is a kickout: get the ball in it for 500 and it's kicked back out. The
+  spinner in the left orbit scores 100 a pass.
+- One person plays at a time and everyone else watches: the ball, flippers and score are synced. The machine is free
+  again at game over, or when its player leaves. Only one machine per space.
+- A Top Scores board beside the machine shows each player's best score. Scores live in the space state, which is only
+  kept for 24 hours. `leaderboard="off"` hides the board.
+- A lamp over the playfield is the machine's only real-time light; `playfield-light="off"` turns it off. Every flash is
+  emissive, with no lights of its own. `playfield-glow="on"` makes the playfield art glow softly instead (no light).
 
 ## Add it to a world
 
 Hosted at <https://pinball.firer.at>: `snippet.js` with the kit bundles in `bundles/<platform>/pinball` next to it.
 Paste `snippet.html` into `Assets/WebRoot/index.html` between the snippet section comments, or add a Snippet
-component with the slug `pinball` in Unity. Settings: `position` and `rotation` (see the top of `snippet.js`).
+component with the slug `pinball` in Unity. Settings: `position`, `rotation` and `leaderboard` (see the top of `snippet.js`).
 
 ## Build the kit
 
