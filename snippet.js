@@ -35,7 +35,7 @@
   const SNIPPET_NAME = 'pinball';
   const BUNDLE_FILE = 'pinball';
   // The app caches kit bundles by URL, so bump this whenever the bundles are rebuilt.
-  const BUNDLE_VERSION = '11';
+  const BUNDLE_VERSION = '12';
   const LOG = 'Pinball (snippet)';
 
   // BS.KeyCode values: LeftShift, RightShift, Return, KeypadEnter.
@@ -142,6 +142,22 @@
     };
     scene.On('key-press', (e) => send(e, true));
     scene.On('key-release', (e) => send(e, false));
+    // A free hand's trigger (one not holding the cabinet): the machine works that hand's flipper while the other
+    // hand holds the table, and ignores it otherwise. Sent only when the trigger crosses half-way.
+    const trig = { left: false, right: false };
+    const sendTrigger = (side, down) => {
+      if (trig[side] === down) return;
+      trig[side] = down;
+      scene.SendToVisualScripting(`pb-trig-${side}-${down ? 'down' : 'up'}`, down ? 'true' : 'false').catch(() => {});
+    };
+    const sideOf = (s) => (s === BS.HandSide.LEFT || s === 0 || s === 'LEFT' || s === 'left' ? 'left' : 'right');
+    scene.On('trigger-axis-update', (e) => {
+      const d = e.detail || {};
+      if (typeof d.value === 'number') sendTrigger(sideOf(d.hand), d.value > 0.35);
+    });
+    const isTrigger = (b) => b === BS.ButtonType.TRIGGER || b === BS.ButtonType.TRIGGER_ACTION;
+    scene.On('button-pressed', (e) => { const d = e.detail || {}; if (isTrigger(d.button)) sendTrigger(sideOf(d.side), true); });
+    scene.On('button-released', (e) => { const d = e.detail || {}; if (isTrigger(d.button)) sendTrigger(sideOf(d.side), false); });
     scan();
     // Placements added later, e.g. with document.createElement('bs-snippet').
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
