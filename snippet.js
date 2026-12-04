@@ -35,7 +35,7 @@
   const SNIPPET_NAME = 'pinball';
   const BUNDLE_FILE = 'pinball';
   // The app caches kit bundles by URL, so bump this whenever the bundles are rebuilt.
-  const BUNDLE_VERSION = '10';
+  const BUNDLE_VERSION = '11';
   const LOG = 'Pinball (snippet)';
 
   // BS.KeyCode values: LeftShift, RightShift, Return, KeypadEnter.
