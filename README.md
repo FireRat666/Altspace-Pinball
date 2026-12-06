@@ -4,17 +4,20 @@ A playable pinball machine for SideQuest / AltspaceVR worlds: real ball physics,
 slingshots and drop targets, with sounds and lights. In VR and on PC.
 
 - **VR:** hold either side of the cabinet with one or both hands: left trigger = left flipper, right trigger = right
-  flipper. Hold the plunger knob and its trigger to pull it back; let go of the trigger to launch.
+  flipper. Grab the plunger knob, pull it back (further = harder) and let go to launch. Holding the knob's trigger
+  also pulls it back.
 - **PC:** stand on the glowing square in front of the machine. Left / Right Shift work the flippers; hold Enter and let
   go to launch (the longer you hold, the harder). The keys only work on the square.
 - Drop targets stay down until their whole bank is down: the left bank (2) pays 1000, the right bank (3) pays 1500,
   then the targets pop back up. Clear both banks to earn an **extra ball**.
 - The slot behind the right drop targets is a kickout: get the ball in it for 500 and it's kicked back out. The
   spinner in the left orbit scores 100 a pass.
+- The backglass has three buttons (point and click, in VR or on PC): **START GAME**, **EXIT GAME** and **HIGH SCORES**.
 - One person plays at a time and everyone else watches: the ball, flippers and score are synced. The machine is free
-  again at game over, or when its player leaves. Only one machine per space.
-- A Top Scores board beside the machine shows each player's best score. Scores live in the space state, which is only
-  kept for 24 hours. `leaderboard="off"` hides the board.
+  again at game over, when its player presses EXIT GAME or leaves, and anyone can take it over with START GAME once
+  its player has been idle for 45 seconds. Only one machine per space.
+- HIGH SCORES switches the backglass to the top scores (each player's best) and BACK switches it back. Scores live in
+  the space state, which is only kept for 24 hours. `leaderboard="off"` hides the HIGH SCORES button.
 - A lamp over the playfield is the machine's only real-time light; `playfield-light="off"` turns it off. Every flash is
   emissive, with no lights of its own. `playfield-glow="on"` makes the playfield art glow softly instead (no light).
 

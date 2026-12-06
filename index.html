@@ -110,12 +110,13 @@
       <section class="info-block">
         <h2>How to play</h2>
         <ul>
-          <li><strong>In VR:</strong> hold either side of the cabinet with one or both hands; the left trigger works the left flipper and the right trigger the right one. Hold the plunger knob and pull its trigger to draw it back, let go of the trigger to launch.</li>
+          <li><strong>In VR:</strong> hold either side of the cabinet with one or both hands; the left trigger works the left flipper and the right trigger the right one. Grab the plunger knob, pull it back (further = harder) and let go to launch. Holding the knob's trigger also pulls it back.</li>
           <li><strong>On PC:</strong> stand on the glowing square on the floor in front of the machine. <kbd>Left Shift</kbd> and <kbd>Right Shift</kbd> work the flippers. Hold <kbd>Enter</kbd> and let go to launch: the longer you hold it, the harder the launch.</li>
           <li>The keys only work while you stand on the square, so they don't get in the way anywhere else in the world.</li>
           <li>You get 3 balls. A ball that gets past the flippers is lost; after the last one, launch again to start a new game.</li>
-          <li>One person plays at a time and everyone else watches: the ball, flippers and score are synced. The machine is free again at game over, or when its player leaves.</li>
-          <li>Each player's best score goes on the <strong>Top Scores</strong> board beside the machine. Scores are only kept for 24 hours.</li>
+          <li>The backglass has three buttons you point at and click: <strong>START GAME</strong>, <strong>EXIT GAME</strong> and <strong>HIGH SCORES</strong>.</li>
+          <li>One person plays at a time and everyone else watches: the ball, flippers and score are synced. The machine is free again at game over, when its player presses EXIT GAME or leaves, and anyone can take it over with START GAME once its player has been idle for 45 seconds.</li>
+          <li>Each player's best score is saved. <strong>HIGH SCORES</strong> shows the top scores on the backglass, and <strong>BACK</strong> shows the game again. Scores are only kept for 24 hours.</li>
         </ul>
       </section>
 
@@ -198,7 +199,7 @@
             <tbody>
               <tr><td><code>position</code></td><td><code>0 0 0</code></td><td>Where the machine stands: <code>x y z</code> in world units (metres), the floor under the middle of the cabinet.</td></tr>
               <tr><td><code>rotation</code></td><td><code>0 0 0</code></td><td>How it's turned: <code>x y z</code> in degrees, usually just the middle one (<code>0 90 0</code>). Players stand on its +Z side.</td></tr>
-              <tr><td><code>leaderboard</code></td><td>(shown)</td><td><code>off</code> hides the Top Scores board.</td></tr>
+              <tr><td><code>leaderboard</code></td><td>(shown)</td><td><code>off</code> hides the HIGH SCORES button.</td></tr>
               <tr><td><code>playfield-light</code></td><td>(on)</td><td><code>off</code> turns off the lamp over the playfield, the machine's only real-time light. Its flashes never use real-time lights.</td></tr>
               <tr><td><code>playfield-glow</code></td><td>(off)</td><td><code>on</code> makes the playfield artwork glow softly, without a light, so it reads in a dark world.</td></tr>
               <tr><td><code>bundle-base</code></td><td>(empty)</td><td>A different folder to load the machine from. Leave it empty.</td></tr>

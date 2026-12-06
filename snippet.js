@@ -6,15 +6,17 @@
 // lights. One person plays at a time and everyone else in the space watches: the ball, the flippers, the score and
 // the status are synced. The table is free again at game over, or when its player leaves.
 //
-// Leaderboard: each player's best score goes into the space's state when a game ends, and the top 10 are shown on a
-// board beside the machine. Space state is only kept for 24 hours after the last change, so the board says so.
+// Leaderboard: each player's best score goes into the space's state when a game ends, and the backglass's HIGH SCORES
+// button shows the top 10. Space state is only kept for 24 hours after the last change, so the board says so.
 //
 // The machine is a kit (an asset bundle with the cabinet and the Visual Scripting graphs that run the game), loaded
 // once for each <bs-snippet name="pinball"> element.
 //
 // Controls:
 //   VR: hold either side of the cabinet with one or both hands; the left trigger works the left flipper and the right
-//       trigger the right one. Hold the plunger knob and its trigger to pull it back, let go of the trigger to launch.
+//       trigger the right one. Grab the plunger knob, pull it back (further = harder) and let go to launch.
+//   Backglass buttons (point and click): START GAME, EXIT GAME, HIGH SCORES. One person plays at a time; anyone can
+//       take over with START GAME once the player has been idle for 45 seconds.
 //   PC: stand on the glowing square in front of the machine, then LeftShift / RightShift for the flippers, and hold
 //       Enter and let go to launch (the longer you hold, the harder). The keys only work while you stand on the
 //       square, so they don't get in the way anywhere else in the world.
@@ -26,7 +28,7 @@
 //   position     Where the machine stands, "x y z" (Unity world position, the floor under its middle).  Default "0 0 0"
 //   rotation     Its rotation, "x y z" in degrees (usually just y). The player stands on its +Z side.  Default "0 0 0"
 //   bundle-base  Folder URL of the kit bundles.                                       Default bundles/ next to this file
-//   leaderboard  "off" hides the top-scores board.                                    Default shown
+//   leaderboard  "off" hides the HIGH SCORES button.                                  Default shown
 //   playfield-light  "off" turns off the lamp over the playfield (the machine's one real-time light).  Default on
 //   playfield-glow   "on" makes the playfield artwork glow softly (no light), for dark worlds.        Default off
 //
@@ -35,7 +37,7 @@
   const SNIPPET_NAME = 'pinball';
   const BUNDLE_FILE = 'pinball';
   // The app caches kit bundles by URL, so bump this whenever the bundles are rebuilt.
-  const BUNDLE_VERSION = '12';
+  const BUNDLE_VERSION = '13';
   const LOG = 'Pinball (snippet)';
 
   // BS.KeyCode values: LeftShift, RightShift, Return, KeypadEnter.
